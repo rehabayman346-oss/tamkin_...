@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صعوبات التعلم - تمكين</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'sans-serif'] },
+          colors: {
+            primary: '#281C59',
+            secondary: '#4E8D9C',
+            accent: '#85C79A',
+            light: '#EDF7BD',
+            dark: '#0F0B24',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { 
+      font-family: 'Cairo', sans-serif; 
+      background-color: #281C59; 
+      color: #EDF7BD; 
+      font-weight: 500;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6, p, a, span, button {
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+    .sidebar { 
+      transform: translateX(100%); 
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+      background-color: #1F1547 !important;
+      border-left: 1px solid #4E8D9C !important;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.7) !important;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .overlay { 
+      opacity: 0; 
+      visibility: hidden; 
+      transition: opacity 0.35s, visibility 0.35s; 
+      background-color: rgba(0, 0, 0, 0.6) !important;
+    }
+    .overlay.open { opacity: 1; visibility: visible; }
+    .fade-in { opacity: 0; transform: translateY(18px); }
+    .fade-in.visible { 
+      opacity: 1; transform: translateY(0); 
+      transition: opacity 0.6s ease, transform 0.6s ease; 
+    }
+    .video-card { 
+      transition: transform 0.35s ease, box-shadow 0.35s ease; 
+      background-color: #1F1547 !important;
+      border: 1px solid #4E8D9C !important;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.7) !important;
+    }
+    .video-card:hover { 
+      transform: scale(1.02); 
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.9) !important;
+      border-color: #85C79A !important;
+    }
+    .video-card p {
+      color: #EDF7BD !important;
+      font-weight: 600;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    .btn-soft { transition: all 0.3s ease; }
+    .btn-soft:hover { transform: scale(1.02); }
+    .section-title { 
+      position: relative; display: inline-block; 
+      color: #85C79A !important;
+      font-weight: 800;
+      text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+    }
+    .section-title::after { 
+      content: ''; position: absolute; bottom: -8px; right: 0; 
+      width: 56px; height: 2px; background: #85C79A !important; border-radius: 1px; 
+    }
+    nav {
+      background-color: rgba(40, 28, 89, 0.98) !important;
+      border-bottom: 1px solid #4E8D9C !important;
+      backdrop-filter: blur(10px);
+    }
+    nav button svg { color: #EDF7BD !important; }
+    nav a { color: #EDF7BD !important; font-weight: 700; }
+    #sidebar span { color: #EDF7BD !important; font-weight: 800; font-size: 1.8rem; }
+    #sidebar a:not(.bg-accent) { color: #EDF7BD !important; font-weight: 600; }
+    #sidebar a:not(.bg-accent):hover { background-color: #4E8D9C !important; color: #281C59 !important; }
+    .bg-accent { background-color: #85C79A !important; color: #281C59 !important; font-weight: 700; }
+    .bg-accent:hover { background-color: #EDF7BD !important; }
+    footer { border-top-color: #4E8D9C !important; }
+    footer h4 { color: #85C79A !important; font-weight: 800; }
+    footer a { color: #EDF7BD !important; }
+    footer a:hover { color: #85C79A !important; }
+    a { color: #85C79A; }
+    a:hover { color: #EDF7BD; }
+    h1, h2, h3 { color: #85C79A !important; font-weight: 800; }
+    p { color: #EDF7BD; }
+    .border-secondary { border-color: #4E8D9C !important; }
+    iframe { border-radius: 0.75rem 0.75rem 0 0; }
+    footer { text-align: center; }
+    footer div { justify-content: center; margin-top: 30px; }
+  </style>
+</head>
+<body class="min-h-screen bg-primary">
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-primary/98 backdrop-blur-sm border-b border-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button id="menuBtn" class="p-2.5 rounded-xl hover:bg-secondary transition-all duration-300 group" aria-label="فتح القائمة">
+        <svg class="w-6 h-6 text-light group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="index.html" class="text-lg font-extrabold text-light">تمكين</a>
+      <div class="w-10"></div>
+    </div>
+  </nav>
+  
+  <div id="overlay" class="overlay fixed inset-0 z-50" onclick="closeSidebar()"></div>
+  <aside id="sidebar" class="sidebar fixed top-0 right-0 w-80 max-w-[88vw] h-full z-50 flex flex-col">
+    <div class="p-6 border-b border-secondary flex items-center justify-between">
+      <span class="text-2xl font-extrabold text-light">تمكين</span>
+      <button onclick="closeSidebar()" class="p-2 rounded-full hover:bg-secondary transition-colors group" aria-label="إغلاق">
+        <svg class="w-6 h-6 text-light group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="p-5 flex-1">
+      <a href="integration.html" class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl">الدمج</a>
+      <a href="learning-difficulties.html" class="block py-4 px-4 rounded-xl bg-secondary text-primary font-bold text-xl mb-2">صعوبات التعلم</a>
+      <a href="deaf-mute.html" class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl">الصم والبكم</a>
+      <a href="how-to-deal.html" class="mt-8 block w-full py-4 px-4 text-center rounded-xl bg-accent text-primary font-extrabold text-xl hover:bg-light transition-all">كيف تتعامل؟</a>
+    </nav>
+  </aside>
+
+  <main class="pt-24 pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="flex mb-10">
+      <a href="index.html" class="mr-auto inline-flex items-center gap-2 text-light font-bold btn-soft fade-in hover:text-accent">
+        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        العودة للرئيسية
+      </a>
+    </div>
+
+    <section id="intro" class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-24 fade-in">
+      <div class="order-2 lg:order-2">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-accent mb-6" style="text-shadow: 0 4px 12px rgba(0,0,0,0.7);">أنا أعاني من صعوبات التعلم</h1>
+        <p class="text-light text-lg leading-relaxed mb-8" style="line-height: 1.85; text-shadow: 0 2px 6px rgba(0,0,0,0.5);">
+          صعوبات التعلم هي اختلافات في طريقة معالجة الدماغ للمعلومات، ولا تعني نقص الذكاء. تتضمن صعوبات في القراءة (عسر القراءة)، الكتابة، أو الرياضيات، ويمكن أن تؤثر على التركيز والتنظيم. بالتشخيص المبكر والاستراتيجيات المناسبة، يمكن التغلب على كثير من هذه الصعوبات وتحقيق النجاح الدراسي والحياتي.
+        </p>
+        <a href="#skills" class="inline-flex items-center gap-2 text-accent font-bold btn-soft scroll-link hover:text-light">
+          <span>المهارات</span>
+          <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </a>
+      </div>
+      <div class="order-1 lg:order-1">
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=800&q=85" alt="طفل يدرس بتركيز مع معلم أو ولي أمر" class="rounded-2xl w-full object-cover border border-secondary" style="box-shadow: 0 20px 35px -10px rgba(0,0,0,0.8);" loading="lazy">
+      </div>
+    </section>
+
+    <!-- مهارات التعلم -->
+    <section id="skills" class="mb-20 fade-in">
+      <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">مهارات التعلم</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- تنظيم الوقت والمهام للأطفال -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/G1SQipoph7o" title="مهارات التعلم 1" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">تنظيم الوقت والمهام</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- تمارين تقوية الذاكرة للأطفال -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/lu0X6cHoGs8" title="مهارات التعلم 2" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">تحسين الذاكرة</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- حل مشكلة نقص التركيز عند الأطفال -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/HAlUjHubjIA" title="مهارات التعلم 3" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">التركيز والانتباه</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- أنشطة لذوي صعوبات التعلم وفرط الحركة -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/auR6eux9zaA" title="مهارات التعلم 4" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">التعلم النشط</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- تعليم القراءة -->
+    <section id="reading" class="mb-20 fade-in">
+      <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">تعليم القراءة</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- تعليم القراءة للمبتدئين - الحروف والأصوات -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/JhY6llTOd4U" title="تعليم القراءة 1" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">الحروف والأصوات</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- قراءة الكلمات - الحروف بالحركات -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/LyzupN62MGA" title="تعليم القراءة 2" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">قراءة الكلمات</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- علاج صعوبات تعلم القراءة -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/n435o5VzfN8" title="تعليم القراءة 3" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">الفهم القرائي</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- التمييز بين الحروف المتشابهة لصعوبات التعلم -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/-3ZD1p-FTb8" title="تعليم القراءة 4" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">التمييز بين الحروف</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- تعليم الكتابة -->
+    <section id="writing" class="mb-20 fade-in">
+      <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">تعليم الكتابة</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- علاج صعوبات تعلم الكتابة من الصفر -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/NK9g7vC-DlM" title="تعليم الكتابة 1" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">الخط والتحكم بالقلم</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- تعليم كتابة الحروف العربية للأطفال -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/aNNUdNhpSB8" title="تعليم الكتابة 2" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">تكوين الحروف والكلمات</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- خطوات تعليم الكتابة قبل المدرسة -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/Aty1Qzh955U" title="تعليم الكتابة 3" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">التعبير الكتابي</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- كيفية تعليم الكتابة - مراحل التعليم -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/DFZNBCoylkQ" title="تعليم الكتابة 4" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">الإملاء والمراجعة</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- يساعد في صعوبات التعلم -->
+    <section id="help" class="mb-20 fade-in">
+      <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">يساعد في صعوبات التعلم</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- صعوبات التعلم عند الأطفال - أسباب وطرق تعامل -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/ldbFBBroOVc" title="يساعد صعوبات التعلم 1" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">دور المعلم والأسرة</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- نصائح للتعامل مع صعوبات التعلم -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/XMWWZwY_T54" title="يساعد صعوبات التعلم 2" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">أدوات ونصائح مساعدة</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- أنواع وأعراض صعوبات التعلم -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/4Kzyj3HbvcU" title="يساعد صعوبات التعلم 3" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">اكتشاف وتشخيص الصعوبات</p>
+        </div>
+        <div class="video-card rounded-2xl overflow-hidden">
+          <!-- أعراض صعوبات التعلم - صباح العربية -->
+          <div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube.com/embed/leVif0yRBz4" title="يساعد صعوبات التعلم 4" allowfullscreen></iframe></div>
+          <p class="p-4 text-sm font-bold text-light">قصص نجاح وتجارب</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-12 border-t border-secondary fade-in">
+      <h4 class="font-extrabold text-accent mb-4 text-xl">مقالات وموارد عن صعوبات التعلم</h4>
+      <div class="flex flex-wrap gap-4">
+        <a href="https://www.understood.org/ar" target="_blank" rel="noopener" class="text-light hover:text-accent transition-colors btn-soft font-bold">Understood</a>
+        <a href="https://www.ldonline.org" target="_blank" rel="noopener" class="text-light hover:text-accent transition-colors btn-soft font-bold">LD Online</a>
+        <a href="https://www.readingrockets.org" target="_blank" rel="noopener" class="text-light hover:text-accent transition-colors btn-soft font-bold">Reading Rockets</a>
+        <a href="https://sky-clinic.sa/%D8%B7%D8%B1%D9%82-%D8%B9%D9%84%D8%A7%D8%AC-%D8%B5%D8%B9%D9%88%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%85-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84/" target="_blank" rel="noopener" class="text-light hover:text-accent transition-colors btn-soft font-bold">طرق علاج صعوبات التعلم</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function closeSidebar() { 
+      document.getElementById('sidebar').classList.remove('open'); 
+      document.getElementById('overlay').classList.remove('open'); 
+      document.body.style.overflow = ''; 
+    }
+    document.getElementById('menuBtn').addEventListener('click', function() { 
+      document.getElementById('sidebar').classList.add('open'); 
+      document.getElementById('overlay').classList.add('open'); 
+      document.body.style.overflow = 'hidden'; 
+    });
+    document.querySelectorAll('.scroll-link').forEach(el => { 
+      el.addEventListener('click', function(e) { 
+        e.preventDefault(); 
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); 
+      }); 
+    });
+    const observer = new IntersectionObserver((entries) => { 
+      entries.forEach(entry => { 
+        if (entry.isIntersecting) entry.target.classList.add('visible'); 
+      }); 
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

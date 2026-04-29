@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيف تتعامل؟ - تمكين</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'sans-serif'] },
+          colors: {
+            primary: '#281C59',
+            secondary: '#4E8D9C',
+            accent: '#85C79A',
+            light: '#EDF7BD',
+            dark: '#0F0B24',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { 
+      font-family: 'Cairo', sans-serif; 
+      background-color: #281C59; 
+      color: #EDF7BD; 
+      font-weight: 500;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* تحسين وضوح الخط */
+    h1, h2, h3, h4, h5, h6, p, a, span, button {
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+    
+    .sidebar { 
+      transform: translateX(100%); 
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+      background-color: #1F1547 !important;
+      border-left: 1px solid #4E8D9C !important;
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.7) !important;
+    }
+    .sidebar.open { transform: translateX(0); }
+    
+    .overlay { 
+      opacity: 0; 
+      visibility: hidden; 
+      transition: opacity 0.35s, visibility 0.35s; 
+      background-color: rgba(0, 0, 0, 0.6) !important;
+    }
+    .overlay.open { opacity: 1; visibility: visible; }
+    
+    .fade-in { 
+      opacity: 0; 
+      transform: translateY(18px); 
+    }
+    .fade-in.visible { 
+      opacity: 1; 
+      transform: translateY(0); 
+      transition: opacity 0.6s ease, transform 0.6s ease; 
+    }
+    
+    .tip-card { 
+      transition: transform 0.35s ease, box-shadow 0.35s ease; 
+      background-color: #1F1547 !important;
+      border: 1px solid #4E8D9C !important;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.7) !important;
+    }
+    
+    .tip-card:hover { 
+      transform: scale(1.02); 
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.9) !important;
+      border-color: #85C79A !important;
+    }
+    
+    .tip-card p {
+      color: #EDF7BD !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+    
+    .tip-card h2 {
+      color: #85C79A !important;
+      font-weight: 800;
+    }
+    
+    .btn-soft { 
+      transition: all 0.3s ease; 
+    }
+    .btn-soft:hover { 
+      transform: scale(1.02); 
+    }
+    
+    /* تنسيقات إضافية */
+    nav {
+      background-color: rgba(40, 28, 89, 0.98) !important;
+      border-bottom: 1px solid #4E8D9C !important;
+      backdrop-filter: blur(10px);
+    }
+    
+    nav button svg {
+      color: #EDF7BD !important;
+    }
+    
+    nav a {
+      color: #EDF7BD !important;
+      font-weight: 700;
+    }
+    
+    #sidebar span {
+      color: #EDF7BD !important;
+      font-weight: 800;
+      font-size: 1.8rem;
+    }
+    
+    #sidebar a:not(.bg-accent) {
+      color: #EDF7BD !important;
+      font-weight: 600;
+    }
+    
+    #sidebar a:not(.bg-accent):hover {
+      background-color: #4E8D9C !important;
+      color: #281C59 !important;
+    }
+    
+    .bg-accent {
+      background-color: #85C79A !important;
+      color: #281C59 !important;
+      font-weight: 700;
+    }
+    
+    .bg-accent:hover {
+      background-color: #EDF7BD !important;
+    }
+    
+    .text-body, .text-ink, .text-terracotta {
+      color: #EDF7BD !important;
+    }
+    
+    .bg-cream, .bg-sage, .bg-sand, .bg-clay, .bg-terracotta {
+      background-color: #1F1547 !important;
+    }
+    
+    .border-clay, .border-clay\/20, .border-clay\/30, .border-clay\/40 {
+      border-color: #4E8D9C !important;
+    }
+    
+    .text-terracotta {
+      color: #85C79A !important;
+    }
+    
+    .bg-terracotta {
+      background-color: #85C79A !important;
+      color: #281C59 !important;
+    }
+    
+    a {
+      color: #85C79A;
+    }
+    
+    a:hover {
+      color: #EDF7BD;
+    }
+    
+    h1, h2, h3 {
+      color: #85C79A !important;
+      font-weight: 800;
+    }
+    
+    p {
+      color: #EDF7BD;
+    }
+    
+    .border-secondary {
+      border-color: #4E8D9C !important;
+    }
+    
+    /* تنسيق الدوائر الملونة */
+    .w-10.h-10.rounded-full {
+      background-color: #4E8D9C !important;
+      color: #281C59 !important;
+      font-weight: 800;
+      border: 2px solid #85C79A;
+    }
+    
+    /* تنسيق خاص للدوائر المختلفة */
+    .w-10.h-10.rounded-full:has(span:contains("١")),
+    .w-10.h-10.rounded-full:has(span:contains("٢")),
+    .w-10.h-10.rounded-full:has(span:contains("٣")),
+    .w-10.h-10.rounded-full:has(span:contains("٤")),
+    .w-10.h-10.rounded-full:has(span:contains("٥")) {
+      background-color: #85C79A !important;
+      color: #281C59 !important;
+    }
+    
+    /* تنسيق القسم الأخير */
+    .bg-sage\/40 {
+      background-color: #1F1547 !important;
+      border-color: #4E8D9C !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-primary">
+  <nav class="fixed top-0 left-0 right-0 z-40 bg-primary/98 backdrop-blur-sm border-b border-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button id="menuBtn" class="p-2.5 rounded-xl hover:bg-secondary transition-all duration-300 group" aria-label="فتح القائمة">
+        <svg class="w-6 h-6 text-light group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="index.html" class="text-lg font-extrabold text-light">تمكين</a>
+      <div class="w-10"></div>
+    </div>
+  </nav>
+  
+  <div id="overlay" class="overlay fixed inset-0 z-50" onclick="closeSidebar()"></div>
+  <aside id="sidebar" class="sidebar fixed top-0 right-0 w-80 max-w-[88vw] h-full z-50 flex flex-col">
+    <div class="p-6 border-b border-secondary flex items-center justify-between">
+      <span class="text-2xl font-extrabold text-light">تمكين</span>
+      <button onclick="closeSidebar()" class="p-2 rounded-full hover:bg-secondary transition-colors group" aria-label="إغلاق">
+        <svg class="w-6 h-6 text-light group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="p-5 flex-1">
+      <a href="integration.html" class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl">الدمج</a>
+      <a href="learning-difficulties.html" class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl">صعوبات التعلم</a>
+      <a href="deaf-mute.html" class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl">الصم والبكم</a>
+      <a href="how-to-deal.html" class="mt-8 block w-full py-4 px-4 text-center rounded-xl bg-accent text-primary font-extrabold text-xl hover:bg-light transition-all">كيف تتعامل؟</a>
+    </nav>
+  </aside>
+
+  <main class="pt-24 pb-20 px-4 sm:px-6 max-w-3xl mx-auto">
+    <div class="flex mb-10">
+      <a href="index.html" class="mr-auto inline-flex items-center gap-2 text-light font-bold btn-soft fade-in hover:text-accent">
+        <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        العودة للرئيسية
+      </a>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-accent mb-3 fade-in" style="text-shadow: 0 4px 12px rgba(0,0,0,0.7);">كيف تتعامل؟</h1>
+    <p class="text-light text-lg mb-12 fade-in" style="line-height: 1.85; text-shadow: 0 2px 6px rgba(0,0,0,0.5);">إرشادات عامة للتعامل الإيجابي مع ذوي الإعاقة في الحياة اليومية.</p>
+
+    <div class="space-y-6">
+      <div class="tip-card fade-in rounded-2xl p-6 sm:p-8 border border-secondary" style="box-shadow: 0 15px 30px -10px rgba(0,0,0,0.7);">
+        <h2 class="text-xl font-extrabold text-accent mb-3 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary font-extrabold border-2 border-accent">١</span>
+          الاحترام
+        </h2>
+        <p class="text-light leading-relaxed mb-4" style="line-height: 1.85; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">تعامل مع الشخص أولاً كإنسان؛ الإعاقة جزء من هويته وليست كلها. تحدث إليه مباشرة وليس عبر مرافقه، واستخدم لغة مناسبة لعمره.</p>
+        <a href="integration.html" class="text-accent font-bold hover:text-light transition-colors btn-soft text-sm">الدمج ←</a>
+      </div>
+
+      <div class="tip-card fade-in rounded-2xl p-6 sm:p-8 border border-secondary" style="box-shadow: 0 15px 30px -10px rgba(0,0,0,0.7);">
+        <h2 class="text-xl font-extrabold text-accent mb-3 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary font-extrabold border-2 border-accent">٢</span>
+          الصبر
+        </h2>
+        <p class="text-light leading-relaxed mb-4" style="line-height: 1.85; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">امنح وقتاً كافياً للتعبير أو للإنجاز، ولا تكمل الجمل أو الأفعال عنه إلا إذا طلب المساعدة. تجنب التسرع أو إظهار الملل.</p>
+        <a href="learning-difficulties.html" class="text-accent font-bold hover:text-light transition-colors btn-soft text-sm">صعوبات التعلم ←</a>
+      </div>
+
+      <div class="tip-card fade-in rounded-2xl p-6 sm:p-8 border border-secondary" style="box-shadow: 0 15px 30px -10px rgba(0,0,0,0.7);">
+        <h2 class="text-xl font-extrabold text-accent mb-3 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary font-extrabold border-2 border-accent">٣</span>
+          المساعدة عند الحاجة
+        </h2>
+        <p class="text-light leading-relaxed mb-4" style="line-height: 1.85; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">اسأل «هل تحتاج مساعدة؟» قبل تقديمها. لا تفترض أن كل شخص يحتاج تدخلاً؛ الكثير يفضل الاعتماد على نفسه.</p>
+        <a href="integration.html#help" class="text-accent font-bold hover:text-light transition-colors btn-soft text-sm">يساعد الداون ←</a>
+      </div>
+
+      <div class="tip-card fade-in rounded-2xl p-6 sm:p-8 border border-secondary" style="box-shadow: 0 15px 30px -10px rgba(0,0,0,0.7);">
+        <h2 class="text-xl font-extrabold text-accent mb-3 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-primary font-extrabold border-2 border-accent">٤</span>
+          التواصل المناسب
+        </h2>
+        <p class="text-light leading-relaxed mb-4" style="line-height: 1.85; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">مع الصم: اجعل وجهك واضحاً وتحدث بوضوح إن كان يقرأ الشفاه، أو استخدم الكتابة. مع أصحاب الداون أو صعوبات التعلم: استخدم جمل قصيرة وواضحة وأعد صياغة الفكرة إن لزم.</p>
+        <a href="deaf-mute.html" class="text-accent font-bold hover:text-light transition-colors btn-soft text-sm">الصم والبكم ←</a>
+      </div>
+
+      <div class="tip-card fade-in rounded-2xl p-6 sm:p-8 border border-secondary" style="box-shadow: 0 15px 30px -10px rgba(0,0,0,0.7);">
+        <h2 class="text-xl font-extrabold text-accent mb-3 flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-primary font-extrabold border-2 border-accent">٥</span>
+          الدمج
+        </h2>
+        <p class="text-light leading-relaxed mb-4" style="line-height: 1.85; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">ادعُ ذوي الإعاقة للمناسبات والأنشطة كغيرهم، ووفّر التسهيلات اللازمة (مثل مكان مناسب، إضاءة، أو ترجمة) لتمكين المشاركة الحقيقية.</p>
+        <a href="index.html" class="text-accent font-bold hover:text-light transition-colors btn-soft text-sm">الرئيسية ←</a>
+      </div>
+    </div>
+
+    <div class="mt-14 p-6 sm:p-8 rounded-2xl bg-[#1F1547] border border-secondary fade-in" style="box-shadow: 0 15px 30px -10px rgba(0,0,0,0.7);">
+      <p class="text-light text-center" style="line-height: 1.85; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+        للمزيد من التفاصيل، تصفح أقسام <a href="integration.html" class="text-accent font-extrabold hover:text-light transition-colors">الدمج</a>، <a href="learning-difficulties.html" class="text-accent font-extrabold hover:text-light transition-colors">صعوبات التعلم</a>، و<a href="deaf-mute.html" class="text-accent font-extrabold hover:text-light transition-colors">الصم والبكم</a>.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    function closeSidebar() { 
+      document.getElementById('sidebar').classList.remove('open'); 
+      document.getElementById('overlay').classList.remove('open'); 
+      document.body.style.overflow = ''; 
+    }
+    
+    document.getElementById('menuBtn').addEventListener('click', function() { 
+      document.getElementById('sidebar').classList.add('open'); 
+      document.getElementById('overlay').classList.add('open'); 
+      document.body.style.overflow = 'hidden'; 
+    });
+    
+    const observer = new IntersectionObserver((entries) => { 
+      entries.forEach(entry => { 
+        if (entry.isIntersecting) entry.target.classList.add('visible'); 
+      }); 
+    }, { threshold: 0.08 });
+    
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

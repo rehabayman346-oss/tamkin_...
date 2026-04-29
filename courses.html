@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المقررات الدراسية - تمكين</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'sans-serif'] },
+          colors: {
+            primary: '#281C59',
+            secondary: '#4E8D9C',
+            accent: '#85C79A',
+            light: '#EDF7BD',
+            dark: '#0F0B24',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Cairo', sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #281C59;
+      color: #EDF7BD;
+      font-weight: 500;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6, p, a, span, button {
+      text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+    nav {
+      background-color: rgba(40,28,89,0.98) !important;
+      border-bottom: 1px solid #4E8D9C !important;
+      backdrop-filter: blur(10px);
+    }
+    nav button svg { color: #EDF7BD !important; }
+    nav a { color: #EDF7BD !important; font-weight: 700; }
+
+    .sidebar {
+      position: fixed; top: 0; right: 0;
+      width: 320px; max-width: 88vw; height: 100%;
+      background-color: #1F1547 !important;
+      border-left: 1px solid #4E8D9C !important;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.7) !important;
+      z-index: 50; display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .overlay {
+      position: fixed; inset: 0;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 40; opacity: 0; visibility: hidden;
+      transition: opacity 0.35s, visibility 0.35s;
+    }
+    .overlay.open { opacity: 1; visibility: visible; }
+
+    #sidebar span { color: #EDF7BD !important; font-weight: 800; font-size: 1.8rem; }
+    #sidebar a:not(.bg-accent):not(.active-link) {
+      color: #EDF7BD !important; font-weight: 600; font-size: 1.2rem;
+    }
+    #sidebar a:not(.bg-accent):not(.active-link):hover {
+      background-color: #4E8D9C !important; color: #281C59 !important;
+    }
+    .active-link {
+      background-color: #4E8D9C !important;
+      color: #281C59 !important;
+      font-weight: 700 !important;
+    }
+    .bg-accent {
+      background-color: #85C79A !important;
+      color: #281C59 !important;
+      font-weight: 700;
+    }
+    .bg-accent:hover { background-color: #EDF7BD !important; }
+
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    .video-card {
+      background-color: #1F1547;
+      border: 1px solid #4E8D9C;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      box-shadow: 0 15px 35px -10px rgba(0,0,0,0.75);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow: 0 25px 45px -10px rgba(0,0,0,0.9);
+      border-color: #85C79A;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+    .video-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+    }
+    .video-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4E8D9C, #85C79A);
+      color: #281C59;
+      font-weight: 900;
+      font-size: 1rem;
+      text-shadow: none;
+      flex-shrink: 0;
+    }
+    .video-title {
+      color: #EDF7BD !important;
+      font-weight: 700;
+      font-size: 1rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .section-title {
+      position: relative;
+      display: inline-block;
+      color: #85C79A !important;
+      font-weight: 800;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+    }
+    .section-title::after {
+      content: "";
+      position: absolute;
+      bottom: -8px; right: 0;
+      width: 56px; height: 3px;
+      background: #85C79A;
+      border-radius: 2px;
+    }
+
+    .credit-box {
+      background: linear-gradient(135deg, #1f1547, #2a1f6e);
+      border: 1px solid #4e8d9c;
+      border-radius: 1rem;
+      padding: 1rem 1.5rem;
+      margin: 0 0.5rem 0.5rem;
+      text-align: center;
+    }
+    .credit-label {
+      font-size: 0.75rem;
+      color: #4e8d9c !important;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-shadow: none !important;
+      margin-bottom: 0.3rem;
+    }
+    .credit-name {
+      font-size: 0.95rem;
+      color: #EDF7BD !important;
+      font-weight: 700;
+      line-height: 1.7;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.5) !important;
+    }
+
+    footer a { color: #EDF7BD !important; }
+    footer a:hover { color: #85C79A !important; }
+    ::selection { background-color: #4E8D9C; color: #281C59; }
+  </style>
+</head>
+<body class="min-h-screen bg-primary">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button id="menuBtn" class="p-2.5 rounded-xl hover:bg-secondary transition-all duration-300 group" aria-label="فتح القائمة">
+        <svg class="w-6 h-6 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <a href="index.html" class="text-lg font-extrabold">تمكين</a>
+      <div class="w-10"></div>
+    </div>
+  </nav>
+
+  <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+  <aside id="sidebar" class="sidebar">
+    <div class="p-6 border-b border-secondary flex items-center justify-between">
+      <span class="text-2xl font-extrabold">تمكين</span>
+      <button onclick="closeSidebar()" class="p-2 rounded-full hover:bg-secondary transition-colors group" aria-label="إغلاق">
+        <svg class="w-6 h-6 group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="p-5 flex-1 flex flex-col">
+      <a href="integration.html"            class="block py-4 px-4 rounded-xl transition-colors mb-2 font-bold text-xl">الدمج</a>
+      <a href="learning-difficulties.html"  class="block py-4 px-4 rounded-xl transition-colors mb-2 font-bold text-xl">صعوبات التعلم</a>
+      <a href="deaf-mute.html"              class="block py-4 px-4 rounded-xl transition-colors mb-2 font-bold text-xl">الصم والبكم</a>
+      <a href="courses.html"               class="active-link block py-4 px-4 rounded-xl mb-2 font-bold text-xl flex items-center gap-2">
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        المقررات الدراسية
+      </a>
+      <a href="how-to-deal.html" class="mt-4 block w-full py-4 px-4 text-center rounded-xl bg-accent text-primary font-extrabold text-xl hover:bg-light transition-all">كيف تتعامل؟</a>
+      <div class="mt-auto pt-4 border-t border-secondary/40">
+        <div class="credit-box">
+          <p class="credit-label">إعداد</p>
+          <p class="credit-name">رحاب أيمن الخامي</p>
+          <p class="credit-name">ندي أسامة الجندي</p>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="pt-24 pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
+
+    <!-- رجوع -->
+    <div class="mb-10 fade-in">
+      <a href="index.html" class="inline-flex items-center gap-2 font-bold hover:text-accent transition-colors" style="color:#EDF7BD">
+        <svg class="w-5 h-5" style="color:#85C79A" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        العودة للرئيسية
+      </a>
+    </div>
+
+    <!-- عنوان الصفحة -->
+    <section class="text-center mb-16 fade-in">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl mb-6"
+           style="background:linear-gradient(135deg,#4e8d9c,#85c79a);box-shadow:0 8px 24px rgba(0,0,0,0.4)">
+        <svg class="w-10 h-10" fill="none" stroke="#281C59" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-black mb-4" style="color:#85C79A;text-shadow:0 4px 12px rgba(0,0,0,0.7)">
+        المقررات الدراسية
+      </h1>
+      <p class="text-lg sm:text-xl max-w-xl mx-auto" style="color:#EDF7BD;line-height:1.9;text-shadow:0 2px 6px rgba(0,0,0,0.5)">
+        مجموعة مختارة من المحاضرات التعليمية المتعلقة بالصم والبكم ولغة الإشارة
+      </p>
+    </section>
+
+    <!-- الفيديوهات -->
+    <section class="mb-20">
+      <h2 class="section-title text-2xl sm:text-3xl mb-14 fade-in">محتوى المقررات</h2>
+
+      <!-- 2 × 2 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8">
+
+        <div class="video-card fade-in">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/ILrWWWI31BA?rel=0"
+              title="مقرر ١"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-label">
+            <span class="video-number">١</span>
+            <span class="video-title">مقرر ١</span>
+          </div>
+        </div>
+
+        <div class="video-card fade-in">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/c6imOV4KxLc?rel=0"
+              title="مقرر ٢"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-label">
+            <span class="video-number">٢</span>
+            <span class="video-title">مقرر ٢</span>
+          </div>
+        </div>
+
+        <div class="video-card fade-in">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/mwHhEo25jlo?rel=0"
+              title="مقرر ٣"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-label">
+            <span class="video-number">٣</span>
+            <span class="video-title">مقرر ٣</span>
+          </div>
+        </div>
+
+        <div class="video-card fade-in">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/_JbI2ZsvwyM?rel=0"
+              title="مقرر ٤"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-label">
+            <span class="video-number">٤</span>
+            <span class="video-title">مقرر ٤</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- فيديو 5 في المنتصف -->
+      <div class="flex justify-center">
+        <div class="video-card fade-in w-full sm:w-1/2">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/Fj6bDLy7KVE?rel=0"
+              title="مقرر ٥"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-label">
+            <span class="video-number">٥</span>
+            <span class="video-title">مقرر ٥</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-12 border-t border-secondary fade-in text-center">
+      <h4 class="font-extrabold mb-6 text-xl" style="color:#85C79A">مقالات وموارد عن لغة الإشارة والصمم</h4>
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="https://www.wfd.org"    target="_blank" rel="noopener" class="font-bold hover:text-accent transition-colors">الاتحاد العالمي للصم</a>
+        <a href="https://www.nad.org"    target="_blank" rel="noopener" class="font-bold hover:text-accent transition-colors">NAD</a>
+        <a href="https://www.who.int/ar/news-room/fact-sheets/detail/deafness-and-hearing-loss" target="_blank" rel="noopener" class="font-bold hover:text-accent transition-colors">منظمة الصحة - فقدان السمع</a>
+        <a href="https://www.agda.ae"   target="_blank" rel="noopener" class="font-bold hover:text-accent transition-colors">جمعية الإمارات لأولياء الصم</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    function closeSidebar() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('menuBtn').addEventListener('click', function() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الصم والبكم - تمكين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Cairo", "sans-serif"] },
+            colors: {
+              primary: "#281C59",
+              secondary: "#4E8D9C",
+              accent: "#85C79A",
+              light: "#EDF7BD",
+              dark: "#0F0B24",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Cairo", sans-serif;
+        background-color: #281c59;
+        color: #edf7bd;
+        font-weight: 500;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      p,
+      a,
+      span,
+      button {
+        text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+      }
+      .sidebar {
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background-color: #1f1547 !important;
+        border-left: 1px solid #4e8d9c !important;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.7) !important;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .overlay {
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.35s,
+          visibility 0.35s;
+        background-color: rgba(0, 0, 0, 0.6) !important;
+      }
+      .overlay.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .video-card {
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        background-color: #1f1547 !important;
+        border: 1px solid #4e8d9c !important;
+        box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.7) !important;
+      }
+      .video-card:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.9) !important;
+        border-color: #85c79a !important;
+      }
+      .video-card p {
+        color: #edf7bd !important;
+        font-weight: 600;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .btn-soft {
+        transition: all 0.3s ease;
+      }
+      .btn-soft:hover {
+        transform: scale(1.02);
+      }
+      .section-title {
+        position: relative;
+        display: inline-block;
+        color: #85c79a !important;
+        font-weight: 800;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        right: 0;
+        width: 56px;
+        height: 2px;
+        background: #85c79a !important;
+        border-radius: 1px;
+      }
+      nav {
+        background-color: rgba(40, 28, 89, 0.98) !important;
+        border-bottom: 1px solid #4e8d9c !important;
+        backdrop-filter: blur(10px);
+      }
+      nav button svg {
+        color: #edf7bd !important;
+      }
+      nav a {
+        color: #edf7bd !important;
+        font-weight: 700;
+      }
+      #sidebar span {
+        color: #edf7bd !important;
+        font-weight: 800;
+        font-size: 1.8rem;
+      }
+      #sidebar a:not(.bg-accent) {
+        color: #edf7bd !important;
+        font-weight: 600;
+      }
+      #sidebar a:not(.bg-accent):hover {
+        background-color: #4e8d9c !important;
+        color: #281c59 !important;
+      }
+      .bg-accent {
+        background-color: #85c79a !important;
+        color: #281c59 !important;
+        font-weight: 700;
+      }
+      .bg-accent:hover {
+        background-color: #edf7bd !important;
+      }
+      footer {
+        border-top-color: #4e8d9c !important;
+      }
+      footer h4 {
+        color: #85c79a !important;
+        font-weight: 800;
+      }
+      footer a {
+        color: #edf7bd !important;
+      }
+      footer a:hover {
+        color: #85c79a !important;
+      }
+      a {
+        color: #85c79a;
+      }
+      a:hover {
+        color: #edf7bd;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #85c79a !important;
+        font-weight: 800;
+      }
+      p {
+        color: #edf7bd;
+      }
+      .border-secondary {
+        border-color: #4e8d9c !important;
+      }
+      iframe {
+        border-radius: 0.75rem 0.75rem 0 0;
+      }
+      footer {
+        text-align: center;
+      }
+      footer div {
+        justify-content: center;
+        margin-top: 30px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-primary">
+    <nav
+      class="fixed top-0 left-0 right-0 z-40 bg-primary/98 backdrop-blur-sm border-b border-secondary"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <button
+          id="menuBtn"
+          class="p-2.5 rounded-xl hover:bg-secondary transition-all duration-300 group"
+          aria-label="فتح القائمة"
+        >
+          <svg
+            class="w-6 h-6 text-light group-hover:text-primary transition-colors"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+        <a href="index.html" class="text-lg font-extrabold text-light">تمكين</a>
+        <div class="w-10"></div>
+      </div>
+    </nav>
+
+    <div
+      id="overlay"
+      class="overlay fixed inset-0 z-50"
+      onclick="closeSidebar()"
+    ></div>
+    <aside
+      id="sidebar"
+      class="sidebar fixed top-0 right-0 w-80 max-w-[88vw] h-full z-50 flex flex-col"
+    >
+      <div
+        class="p-6 border-b border-secondary flex items-center justify-between"
+      >
+        <span class="text-2xl font-extrabold text-light">تمكين</span>
+        <button
+          onclick="closeSidebar()"
+          class="p-2 rounded-full hover:bg-secondary transition-colors group"
+          aria-label="إغلاق"
+        >
+          <svg
+            class="w-6 h-6 text-light group-hover:text-primary"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+      <nav class="p-5 flex-1">
+        <a
+          href="integration.html"
+          class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl"
+          >الدمج</a
+        >
+        <a
+          href="learning-difficulties.html"
+          class="block py-4 px-4 rounded-xl hover:bg-secondary hover:text-primary transition-colors mb-2 text-light font-bold text-xl"
+          >صعوبات التعلم</a
+        >
+        <a
+          href="deaf-mute.html"
+          class="block py-4 px-4 rounded-xl bg-secondary text-primary font-bold text-xl mb-2"
+          >الصم والبكم</a
+        >
+        <a
+          href="how-to-deal.html"
+          class="mt-8 block w-full py-4 px-4 text-center rounded-xl bg-accent text-primary font-extrabold text-xl hover:bg-light transition-all"
+          >كيف تتعامل؟</a
+        >
+      </nav>
+    </aside>
+
+    <main class="pt-24 pb-20 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="flex mb-10">
+        <a
+          href="index.html"
+          class="mr-auto inline-flex items-center gap-2 text-light font-bold btn-soft fade-in hover:text-accent"
+        >
+          <svg
+            class="w-5 h-5 text-accent"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          العودة للرئيسية
+        </a>
+      </div>
+
+      <section
+        id="intro"
+        class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-24 fade-in"
+      >
+        <div class="order-2 lg:order-2">
+          <h1
+            class="text-3xl sm:text-4xl font-extrabold text-accent mb-6"
+            style="text-shadow: 0 4px 12px rgba(0, 0, 0, 0.7)"
+          >
+            أنا من الصم والبكم
+          </h1>
+          <p
+            class="text-light text-lg leading-relaxed mb-8"
+            style="line-height: 1.85; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5)"
+          >
+            الصمم هو فقدان أو ضعف السمع بدرجات متفاوتة؛ وقد يكون مصحوباً بعدم
+            النطق أو صعوبته (البكم) عندما لا تتوفر فرصة تعلم الكلام في سن مبكرة.
+            لغة الإشارة هي لغة بصرية-حركية يستخدمها الصم للتواصل، ولها قواعد
+            ومفردات خاصة. بفضل التكنولوجيا والتعليم المبكر، يمكن للصم والبكم
+            التواصل بفعالية والمشاركة الكاملة في المجتمع.
+          </p>
+          <a
+            href="#skills"
+            class="inline-flex items-center gap-2 text-accent font-bold btn-soft scroll-link hover:text-light"
+          >
+            <span>المهارات</span>
+            <svg
+              class="w-5 h-5 animate-bounce"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"
+              />
+            </svg>
+          </a>
+        </div>
+        <div class="order-1 lg:order-1">
+          <img
+            src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=85"
+            alt="أشخاص يتواصلون بلغة الإشارة أو في حوار ودود"
+            class="rounded-2xl w-full object-cover border border-secondary"
+            style="box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.8)"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- مهارات التواصل -->
+      <section id="skills" class="mb-20 fade-in">
+        <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">
+          مهارات التواصل
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- كيف تتعامل مع الصم - أساسيات التواصل -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/eYcT6DfC0uQ"
+                title="مهارات التواصل 1"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">
+              أساسيات التواصل البصري
+            </p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- قراءة الشفاه وحوار صماء -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/G_dBpsOoE8s"
+                title="مهارات التواصل 2"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">قراءة الشفاه</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- 5 خطوات تأهيل الأطفال ضعاف السمع - دور الأسرة -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/_lO6qVUzT18"
+                title="مهارات التواصل 3"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">التواصل مع الأسرة</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- الصم وضعاف السمع واندماجهم في المجتمع -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/_LPlk9Ela00"
+                title="مهارات التواصل 4"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">الاندماج الاجتماعي</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- تعليم لغة الإشارة -->
+      <section id="sign-language" class="mb-20 fade-in">
+        <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">
+          تعليم لغة الإشارة
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- الحروف الهجائية بلغة الإشارة - كورس -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/YtjUeCM99u4"
+                title="لغة الإشارة 1"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">الحروف والأعداد</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- كلمات ترحيب ومفردات يومية بلغة الإشارة -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/s_BSNVQsqrw"
+                title="لغة الإشارة 2"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">المفردات اليومية</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- كورس لغة الإشارة المجاني - المحاضرة الأولى -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/Tw44A1185uc"
+                title="لغة الإشارة 3"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">جمل بسيطة</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- أساسيات لغة الإشارة في الحياة اليومية - برنامج -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/vyhAqsKxjSU"
+                title="لغة الإشارة 4"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">لغة الإشارة العربية</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- تطبيقات مساعدة -->
+      <section id="apps" class="mb-20 fade-in">
+        <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">
+          تطبيقات مساعدة
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- اختراع طالب مصري - نظارة ترجمة الصوت للإشارة -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/2Pct5XN-1uU"
+                title="تطبيقات 1"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">تقنيات مساعدة مبتكرة</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- تحديات الصم وضعاف السمع والتكنولوجيا -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/cD5yzhlekCw"
+                title="تطبيقات 2"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">
+              التكنولوجيا في خدمة الصم
+            </p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- الأرقام بلغة الإشارة العربية -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/Isivc2rlyHE"
+                title="تطبيقات 3"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">الأرقام بلغة الإشارة</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- لغة الإشارة للتواصل والتعامل مع فئة الصم -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/EbXOzkwuCZc"
+                title="تطبيقات 4"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">
+              التعليم الإلكتروني للصم
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- يساعد الصم والبكم -->
+      <section id="help" class="mb-20 fade-in">
+        <h2 class="section-title text-2xl sm:text-3xl font-extrabold mb-10">
+          يساعد الصم والبكم
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- 5 قواعد للتواصل مع الأصم -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/Uro0M93Ul-U"
+                title="يساعد الصم 1"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">كيف تتواصل مع أصم</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- لغة الإشارة حق الصم والبكم في التواصل -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/3HUACu3PCX4"
+                title="يساعد الصم 2"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">البيئة الداعمة</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- لغة الإشارة مفتاح التواصل -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/-Jm3ruG9zQo"
+                title="يساعد الصم 3"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">دور المترجم</p>
+          </div>
+          <div class="video-card rounded-2xl overflow-hidden">
+            <!-- دمج الصم وضعاف السمع في المجتمع -->
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/CnDx8xvSc3Y"
+                title="يساعد الصم 4"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="p-4 text-sm font-bold text-light">حقوق الصم</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pt-12 border-t border-secondary fade-in">
+        <h4 class="font-extrabold text-accent mb-4 text-xl">
+          مقالات وموارد عن لغة الإشارة والصمم
+        </h4>
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="https://www.wfd.org"
+            target="_blank"
+            rel="noopener"
+            class="text-light hover:text-accent transition-colors btn-soft font-bold"
+            >الاتحاد العالمي للصم</a
+          >
+          <a
+            href="https://www.nad.org"
+            target="_blank"
+            rel="noopener"
+            class="text-light hover:text-accent transition-colors btn-soft font-bold"
+            >NAD</a
+          >
+          <a
+            href="https://www.who.int/ar/news-room/fact-sheets/detail/deafness-and-hearing-loss"
+            target="_blank"
+            rel="noopener"
+            class="text-light hover:text-accent transition-colors btn-soft font-bold"
+            >منظمة الصحة - فقدان السمع</a
+          >
+          <a
+            href="https://www.agda.ae"
+            target="_blank"
+            rel="noopener"
+            class="text-light hover:text-accent transition-colors btn-soft font-bold"
+            >جمعية الإمارات لأولياء الصم</a
+          >
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("overlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      document.getElementById("menuBtn").addEventListener("click", function () {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("overlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+      document.querySelectorAll(".scroll-link").forEach((el) => {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          document
+            .querySelector(this.getAttribute("href"))
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.08 },
+      );
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
